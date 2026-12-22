@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASHISH AI – Personal Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="dot"></span>
+                <h1>ASHISH AI</h1>
+            </div>
+            <button id="themeToggle" class="icon-btn" title="Theme बदलें">☀️</button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="chatTab">💬 AI चैट</button>
+            <button class="tab-btn" data-tab="kbTab">📚 Knowledge Base</button>
+            <button class="tab-btn" data-tab="settingsTab">⚙️ सेटिंग्स</button>
+        </nav>
+
+        <!-- Tab 1: AI Chat Interface -->
+        <main id="chatTab" class="tab-content active">
+            <div id="chatMessages" class="chat-box">
+                <div class="message bot">
+                    नमस्ते आशीष! मैं आपका <b>ASHISH AI</b> हूँ। मुझसे कोई भी सवाल पूछें—मैं आपके <b>Knowledge Base</b> में सेव की गई जानकारी से खोजकर जवाब दूँगा।
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="यहाँ अपना सवाल लिखें...">
+                <button id="sendBtn" class="primary-btn">भेजें</button>
+            </div>
+        </main>
+
+        <!-- Tab 2: Knowledge Base Manager -->
+        <section id="kbTab" class="tab-content">
+            <!-- Add / Edit Form -->
+            <div class="card">
+                <h2 id="formTitle">➕ नई जानकारी जोड़ें</h2>
+                <input type="hidden" id="editId">
+                
+                <label>शीर्षक / सवाल (Title)</label>
+                <input type="text" id="kbTitle" placeholder="उदा: भारत का इतिहास">
+
+                <label>कैटेगरी (Category)</label>
+                <select id="kbCategory">
+                    <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+                    <option value="इतिहास">इतिहास</option>
+                    <option value="टेक्नोलॉजी">टेक्नोलॉजी</option>
+                    <option value="पढ़ाई / नोट्स">पढ़ाई / नोट्स</option>
+                    <option value="अन्य">अन्य</option>
+                </select>
+
+                <label>AI से मिली जानकारी यहाँ पेस्ट करें (Paste AI Response)</label>
+                <textarea id="kbContent" rows="4" placeholder="ChatGPT या Gemini से कॉपी किया गया जवाब यहाँ पेस्ट करें..."></textarea>
+
+                <div class="form-actions">
+                    <button id="saveKbBtn" class="primary-btn">💾 सेव करें</button>
+                    <button id="cancelEditBtn" class="secondary-btn hidden">रद्द करें</button>
+                </div>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="search-bar">
+                <input type="text" id="searchKb" placeholder="🔍 सेव की गई जानकारी खोजें...">
+                <select id="filterCategory">
+                    <option value="All">सभी कैटेगरी</option>
+                    <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+                    <option value="इतिहास">इतिहास</option>
+                    <option value="टेक्नोलॉजी">टेक्नोलॉजी</option>
+                    <option value="पढ़ाई / नोट्स">पढ़ाई / नोट्स</option>
+                    <option value="अन्य">अन्य</option>
+                </select>
+            </div>
+
+            <!-- Saved Knowledge List -->
+            <div id="kbList" class="kb-list"></div>
+        </section>
+
+        <!-- Tab 3: Settings & Backup -->
+        <section id="settingsTab" class="tab-content">
+            <div class="card">
+                <h2>⚙️ सेटिंग्स और जानकारी</h2>
+                <p class="info-text">
+                    यह वर्ज़न <b>₹0 बजट</b> पर आपके मोबाइल/ब्राउज़र के <b>LocalStorage</b> में काम करता है। इसके लिए किसी Paid API Key की ज़रूरत नहीं है।
+                </p>
+                <div class="stats-box">
+                    कुल सेव की गई जानकारी: <strong id="totalKbCount">0</strong>
+                </div>
+                <div class="settings-actions">
+                    <button id="exportBtn" class="secondary-btn">📥 बैकअप डाउनलोड करें (JSON)</button>
+                    <button id="clearChatBtn" class="secondary-btn">🧹 चैट साफ करें</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
